@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pls accept 🙏</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#1a1033;
+    --bg2:#2a1650;
+    --card:#fffaf0;
+    --ink:#1a1033;
+    --pink:#ff3b81;
+    --yellow:#ffd400;
+    --blue:#37d6ff;
+    --lime:#b4ff39;
+    --purple:#7b2ff7;
+    --font-display:'Fredoka', sans-serif;
+    --font-hand:'Caveat', cursive;
+    --font-body:'Inter', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    min-height:100vh;
+    background: radial-gradient(circle at 20% 15%, var(--bg2), var(--bg1) 60%);
+    font-family:var(--font-body);
+    color:var(--ink);
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ambient floating blobs */
+  .blob{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(50px);
+    opacity:0.35;
+    z-index:0;
+    animation: drift 14s ease-in-out infinite alternate;
+  }
+  .blob1{ width:340px; height:340px; background:var(--pink); top:-80px; left:-100px; }
+  .blob2{ width:280px; height:280px; background:var(--blue); bottom:-60px; right:-80px; animation-delay:2s; }
+  .blob3{ width:220px; height:220px; background:var(--lime); top:40%; left:70%; animation-delay:4s; }
+  @keyframes drift{
+    from{ transform:translate(0,0) scale(1); }
+    to{ transform:translate(30px,-30px) scale(1.15); }
+  }
+
+  /* falling confetti dots, ambient, low key */
+  .confetti-bg{
+    position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden;
+  }
+  .dot{
+    position:absolute; top:-20px; border-radius:2px; opacity:0.7;
+    animation: fall linear infinite;
+  }
+  @keyframes fall{
+    to{ transform: translateY(110vh) rotate(360deg); }
+  }
+
+  main{
+    position:relative;
+    z-index:2;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:60px 20px 40px;
+    text-align:center;
+  }
+
+  .eyebrow{
+    font-family:var(--font-hand);
+    font-size:26px;
+    color:var(--yellow);
+    transform:rotate(-2deg);
+    margin-bottom:2px;
+  }
+
+  h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(32px, 7vw, 52px);
+    color:#fff;
+    margin:0 0 6px;
+    letter-spacing:0.5px;
+    text-shadow: 3px 3px 0 var(--pink), -1px -1px 0 var(--purple);
+    animation: wiggle 3.5s ease-in-out infinite;
+  }
+  @keyframes wiggle{
+    0%,100%{ transform:rotate(-1deg); }
+    50%{ transform:rotate(1deg); }
+  }
+
+  .subtext{
+    font-family:var(--font-hand);
+    font-size:22px;
+    color:#e9e2ff;
+    margin:0 0 34px;
+  }
+
+  .stage{
+    position:relative;
+    width:100%;
+    max-width:380px;
+  }
+
+  /* the notification card */
+  .card{
+    position:relative;
+    background:var(--card);
+    border:3px solid var(--ink);
+    border-radius:22px;
+    padding:26px 22px 24px;
+    box-shadow: 8px 8px 0 rgba(0,0,0,0.35);
+    animation: settle 0.6s cubic-bezier(.34,1.56,.64,1) both;
+    transition: transform 0.15s ease;
+    will-change: transform;
+  }
+  @keyframes settle{
+    from{ transform: scale(0.8) rotate(-6deg); opacity:0; }
+    to{ transform: scale(1) rotate(0); opacity:1; }
+  }
+  .card.shake{ animation: shake 0.5s ease; }
+  @keyframes shake{
+    0%,100%{ transform: translateX(0); }
+    20%{ transform: translateX(-8px) rotate(-1.5deg); }
+    40%{ transform: translateX(8px) rotate(1.5deg); }
+    60%{ transform: translateX(-6px) rotate(-1deg); }
+    80%{ transform: translateX(6px) rotate(1deg); }
+  }
+
+  .avatar{
+    width:64px; height:64px; border-radius:50%;
+    background: linear-gradient(135deg, var(--pink), var(--purple), var(--yellow));
+    display:flex; align-items:center; justify-content:center;
+    font-size:30px;
+    margin:0 auto 12px;
+    border:3px solid var(--ink);
+    cursor:pointer;
+    transition: transform 0.2s ease;
+  }
+  .avatar:hover{ transform: scale(1.08) rotate(-4deg); }
+  .avatar.pop{ animation: pop 0.4s ease; }
+  @keyframes pop{
+    0%{ transform: scale(1); }
+    40%{ transform: scale(1.35) rotate(10deg); }
+    100%{ transform: scale(1) rotate(0); }
+  }
+
+  .notif-title{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:17px;
+    margin:0 0 4px;
+  }
+  .notif-sub{
+    font-size:13.5px;
+    color:#6b6478;
+    margin:0 0 18px;
+  }
+
+  .btn-row{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    position:relative;
+    min-height:52px;
+  }
+
+  button{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:16px;
+    border:3px solid var(--ink);
+    border-radius:14px;
+    padding:12px 22px;
+    cursor:pointer;
+    transition: transform 0.15s ease;
+  }
+  button:active{ transform: scale(0.95); }
+
+  #acceptBtn{
+    background: var(--lime);
+    color: var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  #acceptBtn:hover{
+    transform: translateY(-2px) scale(1.04);
+  }
+  @keyframes pulse{
+    0%,100%{ box-shadow: 4px 4px 0 var(--ink); }
+    50%{ box-shadow: 4px 4px 0 var(--ink), 0 0 0 6px rgba(180,255,57,0.35); }
+  }
+
+  #declineBtn{
+    background:#fff;
+    color:#8b8398;
+    position:relative;
+    transition: transform 0.25s ease, left 0.25s ease, top 0.25s ease;
+  }
+  #declineBtn.dodging{
+    position:fixed;
+  }
+
+  .stickers{
+    position:absolute;
+    inset:-40px;
+    pointer-events:none;
+    z-index:1;
+  }
+  .sticker{
+    position:absolute;
+    font-size:36px;
+    filter: drop-shadow(2px 3px 0 rgba(0,0,0,0.25));
+    animation: bob 3s ease-in-out infinite;
+  }
+  .s1{ top:-18px; left:-30px; animation-delay:0s; transform:rotate(-15deg); }
+  .s2{ top:-24px; right:-24px; animation-delay:0.4s; transform:rotate(12deg); }
+  .s3{ bottom:6px; left:-42px; animation-delay:0.8s; transform:rotate(20deg); }
+  .s4{ bottom:-10px; right:-34px; animation-delay:1.2s; transform:rotate(-10deg); }
+  .s5{ top:38%; left:-52px; animation-delay:1.6s; transform:rotate(-25deg); font-size:28px; }
+  .s6{ top:42%; right:-48px; animation-delay:2s; transform:rotate(18deg); font-size:28px; }
+  @keyframes bob{
+    0%,100%{ transform: translateY(0) rotate(var(--r,0deg)); }
+    50%{ transform: translateY(-10px) rotate(var(--r,0deg)); }
+  }
+
+  .footnote{
+    margin-top:26px;
+    font-size:12px;
+    color:#a89ecb;
+    font-family:var(--font-body);
+  }
+
+  /* success overlay */
+  .overlay{
+    position:fixed; inset:0;
+    background: rgba(26,16,51,0.92);
+    display:flex; align-items:center; justify-content:center;
+    z-index:20;
+    opacity:0;
+    pointer-events:none;
+    transition: opacity 0.3s ease;
+  }
+  .overlay.show{ opacity:1; pointer-events:all; }
+
+  .stamp{
+    background:var(--card);
+    border:4px solid var(--pink);
+    border-radius:20px;
+    padding:36px 40px;
+    text-align:center;
+    transform: scale(0.6) rotate(-8deg);
+    transition: transform 0.4s cubic-bezier(.34,1.8,.64,1);
+  }
+  .overlay.show .stamp{ transform: scale(1) rotate(-3deg); }
+
+  .stamp .big{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:30px;
+    color:var(--pink);
+    margin:0 0 6px;
+  }
+  .stamp .small{
+    font-family:var(--font-hand);
+    font-size:20px;
+    color:var(--ink);
+    margin:0;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+<div class="confetti-bg" id="confettiBg"></div>
+
+<main>
+  <div class="eyebrow">psst. yes you.</div>
+  <h1>ACCEPT MY REQUEST</h1>
+  <p class="subtext" id="subtext">it's giving lonely rn 🥲 pls fix it</p>
+
+  <div class="stage">
+    <div class="stickers">
+      <div class="sticker s1">🔥</div>
+      <div class="sticker s2">👑</div>
+      <div class="sticker s3">🫶</div>
+      <div class="sticker s4">✨</div>
+      <div class="sticker s5">💅</div>
+      <div class="sticker s6">😭</div>
+    </div>
+
+    <div class="card" id="card">
+      <div class="avatar" id="avatar">🙈</div>
+      <p class="notif-title">New follow request</p>
+      <p class="notif-sub">wants to be part of your main feed</p>
+      <div class="btn-row">
+        <button id="acceptBtn">Accept ✅</button>
+        <button id="declineBtn">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="footnote">(the decline button has trust issues)</p>
+</main>
+
+<div class="overlay" id="overlay">
+  <div class="stamp">
+    <p class="big">ACCEPTED 🎉</p>
+    <p class="small" id="stampSmall">redirecting you to the good stuff...</p>
+  </div>
+</div>
+
+<script>
+// ── EDIT THESE TWO LINES ──────────────────────────────
+const INSTAGRAM_USERNAME = "you4al__";
+const REDIRECT_DELAY_MS = 2200;
+// ──────────────────────────────────────────────────────
+
+// rotating funny subtext lines
+const SUBTEXT_LINES = [
+  "it's giving lonely rn 🥲 pls fix it",
+  "my follower count is currently in its flop era",
+  "even my WiFi accepted faster than you",
+  "one tap. certified main character energy.",
+  "I speedran making this whole page for you",
+  "the algorithm is judging you rn",
+  "this is basically a wedding invite at this point"
+];
+let subtextIndex = 0;
+const subtextEl = document.getElementById("subtext");
+subtextEl.style.transition = "opacity 0.25s ease";
+setInterval(() => {
+  subtextIndex = (subtextIndex + 1) % SUBTEXT_LINES.length;
+  subtextEl.style.opacity = 0;
+  setTimeout(() => {
+    subtextEl.textContent = SUBTEXT_LINES[subtextIndex];
+    subtextEl.style.opacity = 1;
+  }, 250);
+}, 2800);
+
+// card tilts toward the cursor, because why not
+const tiltCard = document.getElementById("card");
+tiltCard.addEventListener("mousemove", (e) => {
+  const rect = tiltCard.getBoundingClientRect();
+  const x = (e.clientX - rect.left) / rect.width - 0.5;
+  const y = (e.clientY - rect.top) / rect.height - 0.5;
+  tiltCard.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg) scale(1.02)`;
+});
+tiltCard.addEventListener("mouseleave", () => {
+  tiltCard.style.transform = "rotateY(0) rotateX(0) scale(1)";
+});
+
+// avatar is a little easter egg
+const AVATAR_FACES = ["🙈", "🙊", "🙉", "😳", "🥹", "👀", "😭", "🫠"];
+const avatarEl = document.getElementById("avatar");
+avatarEl.addEventListener("click", () => {
+  const next = AVATAR_FACES[Math.floor(Math.random() * AVATAR_FACES.length)];
+  avatarEl.textContent = next;
+  avatarEl.classList.remove("pop");
+  requestAnimationFrame(() => avatarEl.classList.add("pop"));
+});
+
+// ambient falling confetti
+const colors = ["#ff3b81", "#ffd400", "#37d6ff", "#b4ff39", "#7b2ff7"];
+const bg = document.getElementById("confettiBg");
+for (let i = 0; i < 26; i++) {
+  const d = document.createElement("div");
+  d.className = "dot";
+  const size = 6 + Math.random() * 6;
+  d.style.width = size + "px";
+  d.style.height = size + "px";
+  d.style.left = Math.random() * 100 + "vw";
+  d.style.background = colors[Math.floor(Math.random() * colors.length)];
+  d.style.animationDuration = (8 + Math.random() * 10) + "s";
+  d.style.animationDelay = (Math.random() * 10) + "s";
+  d.style.opacity = 0.25 + Math.random() * 0.35;
+  bg.appendChild(d);
+}
+
+// decline button dodges the cursor once you get close
+const declineBtn = document.getElementById("declineBtn");
+const card = document.getElementById("card");
+let dodgeCount = 0;
+
+declineBtn.addEventListener("mouseenter", () => {
+  const rect = declineBtn.getBoundingClientRect();
+  declineBtn.classList.add("dodging");
+  declineBtn.style.left = rect.left + "px";
+  declineBtn.style.top = rect.top + "px";
+
+  // force reflow then jump somewhere new on screen
+  requestAnimationFrame(() => {
+    const maxX = window.innerWidth - rect.width - 20;
+    const maxY = window.innerHeight - rect.height - 20;
+    const newX = Math.max(20, Math.random() * maxX);
+    const newY = Math.max(20, Math.random() * maxY);
+    declineBtn.style.left = newX + "px";
+    declineBtn.style.top = newY + "px";
+  });
+
+  const DODGE_LINES = [
+    "nice try",
+    "catch me if you can",
+    "okay fine, i'm shy 🥺",
+    "we don't do that here",
+    "this button has commitment issues",
+    "still no 👉👈",
+    "bro is out of pocket for this",
+    "you're really committed to this huh",
+    "at this point just accept it lol"
+  ];
+  dodgeCount++;
+  const lineIndex = Math.min(dodgeCount - 1, DODGE_LINES.length - 1);
+  declineBtn.textContent = DODGE_LINES[lineIndex];
+});
+
+// accept flow
+const acceptBtn = document.getElementById("acceptBtn");
+const overlay = document.getElementById("overlay");
+
+const STAMP_LINES = [
+  "redirecting you to the good stuff...",
+  "you just made my whole week",
+  "loading main character arc...",
+  "this is going in my highlights",
+  "certified bestie status: unlocked"
+];
+
+acceptBtn.addEventListener("click", () => {
+  card.classList.add("shake");
+  burstConfetti();
+  document.getElementById("stampSmall").textContent =
+    STAMP_LINES[Math.floor(Math.random() * STAMP_LINES.length)];
+  setTimeout(() => {
+    overlay.classList.add("show");
+  }, 250);
+
+  setTimeout(() => {
+    window.location.href = "https://instagram.com/" + INSTAGRAM_USERNAME;
+  }, REDIRECT_DELAY_MS);
+});
+
+const CONFETTI_EMOJI = ["🎉", "✨", "💖", "🔥", "😭", "👑", "🫶"];
+
+function burstConfetti() {
+  for (let i = 0; i < 50; i++) {
+    const useEmoji = Math.random() < 0.35;
+    const p = document.createElement("div");
+    p.style.position = "fixed";
+    p.style.left = "50%";
+    p.style.top = "45%";
+    p.style.zIndex = 30;
+    p.style.pointerEvents = "none";
+
+    if (useEmoji) {
+      p.textContent = CONFETTI_EMOJI[Math.floor(Math.random() * CONFETTI_EMOJI.length)];
+      p.style.fontSize = (16 + Math.random() * 12) + "px";
+    } else {
+      const size = 6 + Math.random() * 8;
+      p.style.width = size + "px";
+      p.style.height = size + "px";
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+    }
+    document.body.appendChild(p);
+
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 120 + Math.random() * 240;
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist - 60;
+
+    p.animate([
+      { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+      { transform: `translate(${dx}px, ${dy}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+    ], {
+      duration: 900 + Math.random() * 500,
+      easing: "cubic-bezier(.2,.7,.3,1)"
+    });
+
+    setTimeout(() => p.remove(), 1500);
+  }
+}
+</script>
+
+</body>
+</html>
